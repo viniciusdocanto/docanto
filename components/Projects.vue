@@ -1,9 +1,7 @@
 <template>
   <section id="projects" class="mb-16 reveal">
     <!-- Personal Projects -->
-    <h3
-      class="text-2xl font-bold text-neutral-800 dark:text-neutral-100 mb-8 text-center uppercase tracking-wide"
-    >
+    <h3 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100 mb-8 tracking-wide">
       {{ $t('projectsPersonalTitle') }}
     </h3>
 
@@ -27,14 +25,14 @@
         <h4 class="text-xl font-bold text-neutral-800 dark:text-neutral-100 mb-2">
           {{ project.name }}
         </h4>
-        <p class="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed mb-4 flex-grow">
+        <p class="text-neutral-600 dark:text-neutral-400 text-base leading-relaxed mb-4 flex-grow">
           {{ project.desc }}
         </p>
         <div class="flex flex-wrap gap-2 mt-auto">
           <span
             v-for="tech in project.tech"
             :key="tech"
-            class="px-2 py-0.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 text-[10px] font-bold rounded uppercase tracking-wider"
+            class="px-2 py-0.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 text-xs font-bold rounded uppercase tracking-wider"
             >{{ tech }}</span
           >
         </div>
@@ -48,57 +46,46 @@
     </div>
 
     <!-- Corporate Clients -->
-    <h3
-      class="text-2xl font-bold text-neutral-800 dark:text-neutral-100 mb-8 text-center uppercase tracking-wide mt-12"
-    >
+    <h3 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100 mb-8 tracking-wide mt-12">
       {{ $t('clientsTitle') }}
     </h3>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-      <a
-        v-for="client in corporateClients"
-        :key="client.id"
-        :href="client.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-md border border-neutral-100 dark:border-neutral-700 hover:shadow-xl transition-all group flex flex-col h-full cursor-pointer no-underline"
-      >
-        <div
-          class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-500 transition-colors"
+    <!-- Um painel só, com nomes como etiquetas de mesmo tamanho (sem um card por cliente) -->
+    <ul
+      class="flex flex-wrap justify-center gap-2 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800/50"
+    >
+      <li v-for="client in corporateClients" :key="client.id">
+        <component
+          :is="client.url ? 'a' : 'span'"
+          :href="client.url || undefined"
+          :target="client.url ? '_blank' : undefined"
+          :rel="client.url ? 'noopener noreferrer' : undefined"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border no-underline transition-colors"
+          :class="
+            client.url
+              ? 'text-orange-700 dark:text-orange-400 border-orange-400 dark:border-orange-600 hover:bg-orange-500 hover:text-white'
+              : 'text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700'
+          "
+          :title="client.url ? 'Site no ar: abre em nova aba' : undefined"
         >
-          <component
-            :is="client.icon"
-            class="w-6 h-6 text-blue-600 dark:text-blue-400 group-hover:text-white"
+          <img
+            v-if="client.logo"
+            :src="`/img/clients/${client.slug}.png`"
+            :alt="client.name"
+            class="h-5 object-contain dark:brightness-0 dark:invert"
+            loading="lazy"
           />
-        </div>
-        <h4 class="text-xl font-bold text-neutral-800 dark:text-neutral-100 mb-2">
           {{ client.name }}
-        </h4>
-        <p class="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed mb-4 flex-grow">
-          {{ client.desc }}
-        </p>
-        <div class="flex flex-wrap gap-2 mt-auto">
-          <span
-            v-for="tech in client.tech"
-            :key="tech"
-            class="px-2 py-0.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 text-[10px] font-bold rounded uppercase tracking-wider"
-            >{{ tech }}</span
-          >
-        </div>
-        <div
-          class="mt-4 pt-4 border-t border-neutral-50 dark:border-neutral-700 flex items-center justify-between text-blue-600 dark:text-blue-400 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity"
-        >
-          <span>{{ locale === 'pt' ? 'Ver Cliente' : 'View Client' }}</span>
-          <ExternalLink class="w-4 h-4" />
-        </div>
-      </a>
-    </div>
+          <ExternalLink v-if="client.url" class="w-3.5 h-3.5" aria-hidden="true" />
+        </component>
+      </li>
+    </ul>
   </section>
 </template>
 
 <script setup>
 import { computed, markRaw } from 'vue'
-import { Search, CloudSun, Users, Briefcase, LineChart, ExternalLink } from 'lucide-vue-next'
+import { Search, CloudSun, Users, ExternalLink } from 'lucide-vue-next'
 
 const { locale } = useI18n()
 
@@ -138,28 +125,53 @@ const personalProjects = computed(() => [
   },
 ])
 
-const corporateClients = computed(() => [
-  {
-    id: 4,
-    name: 'Teneo',
-    icon: markRaw(Briefcase),
-    url: 'https://www.teneo.com',
-    tech: ['WordPress', 'PHP', 'Tailwind'],
-    desc:
-      locale.value === 'pt'
-        ? 'Consultoria global estratégica. Atuação no desenvolvimento de soluções web corporativas e plataformas de comunicação.'
-        : 'Global strategic consultancy. Worked on developing corporate web solutions and communication platforms.',
-  },
-  {
-    id: 5,
-    name: 'CIBC Capital Markets',
-    icon: markRaw(LineChart),
-    url: 'https://wtsiegelindex.cibccm.com/',
-    tech: ['Alpine.js', 'Tailwind', 'Chart.js'],
-    desc:
-      locale.value === 'pt'
-        ? 'Plataforma financeira de alto nível para o CIBC Capital Markets, com foco em visualização de dados e performance.'
-        : 'High-level financial platform for CIBC Capital Markets, focusing on data visualization and performance.',
-  },
-])
+// Clientes citados no resumo e nas experiências do próprio site (inclui os feitos via agência).
+// Logos ficam em public/img/clients/<slug>.png. Com logo false aparece só o nome, sem imagem quebrada.
+// Links só onde já existem no site.
+const clientNames = [
+  'TV Globo',
+  'TIVIT',
+  'Ricoh Brasil',
+  'CIBC Capital Markets',
+  'Teneo',
+  'WisdomTree',
+  'Windsor Hotéis',
+  'FINK',
+  'Brasas',
+  'Takoda Data Centers',
+  'Food Banks Canada',
+  'HarperCollins',
+  'Essilor',
+  'Elite Musical',
+  'Airstart',
+  'Boys Arnold',
+  'CEI Itaipu',
+  'Nexocs',
+  'Raphanet',
+  'Persona',
+  'Nibo',
+  'Multiterminais',
+  'Zanna Sound',
+]
+const clientUrls = {
+  'CIBC Capital Markets': 'https://wtsiegelindex.cibccm.com/',
+  Teneo: 'https://www.teneo.com',
+}
+const slugify = (name) =>
+  name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+const corporateClients = computed(() =>
+  clientNames.map((name, i) => ({
+    id: i + 1,
+    name,
+    slug: slugify(name),
+    logo: false,
+    url: clientUrls[name],
+  }))
+)
 </script>
