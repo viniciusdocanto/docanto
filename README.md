@@ -56,4 +56,4 @@ Todo push na `main` dispara `.github/workflows/ftp-deploy.yml`: instala o Node 2
 
 ## Licença
 
-O código pode servir de inspiração. O conteúdo em texto (experiências, biografia) e a foto são de uso exclusivo de [Vinicius Silva do Canto](https://linkedin.com/in/viniciusdocanto).
+O código está sob licença MIT (ver `LICENSE`). O conteúdo em texto (experiências, biografia) e a foto são de uso exclusivo de [Vinicius Silva do Canto](https://linkedin.com/in/viniciusdocanto).
