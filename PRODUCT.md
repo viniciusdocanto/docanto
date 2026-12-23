@@ -56,7 +56,6 @@ Histórico real e nomeado: experiência desde 2007, com clientes como TV Globo, 
 
 - Público principal: os dois, recrutadores e clientes. (confirmado pelo dono)
 - Tom: sóbrio e profissional. (confirmado pelo dono)
-- Remover de vez a informação da CaioCosta.com em todas as cópias? (já removida das cópias da pasta compartilhada)
 
 ## Accessibility & Inclusion
 
