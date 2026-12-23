@@ -17,18 +17,18 @@
           </h2>
 
           <div
-            class="flex flex-wrap justify-center md:justify-start gap-4 text-sm md:text-base text-neutral-300"
+            class="flex flex-wrap justify-center md:justify-start gap-x-4 text-sm md:text-base text-neutral-300"
           >
             <a
               href="mailto:eu@viniciusdocanto.com.br"
-              class="hover:text-white transition-colors flex items-center gap-2"
+              class="hover:text-white transition-colors flex items-center gap-2 py-2.5 -my-2.5"
             >
               <Mail class="w-4 h-4" /> eu@viniciusdocanto.com.br
             </a>
             <span class="hidden md:inline text-neutral-600">|</span>
             <a
               href="tel:+5521969244912"
-              class="hover:text-white transition-colors flex items-center gap-2"
+              class="hover:text-white transition-colors flex items-center gap-2 py-2.5 -my-2.5"
             >
               <Phone class="w-4 h-4" /> +55 21 9 6924 4912
             </a>
@@ -37,7 +37,7 @@
               href="https://linkedin.com/in/viniciusdocanto"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-white transition-colors flex items-center gap-2"
+              class="hover:text-white transition-colors flex items-center gap-2 py-2.5 -my-2.5"
             >
               <Linkedin class="w-4 h-4" /> in/viniciusdocanto
             </a>
@@ -46,7 +46,7 @@
               href="https://github.com/viniciusdocanto"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-white transition-colors flex items-center gap-2"
+              class="hover:text-white transition-colors flex items-center gap-2 py-2.5 -my-2.5"
             >
               <Github class="w-4 h-4" /> /viniciusdocanto
             </a>

@@ -83,15 +83,6 @@
       "color": "red"
     },
     {
-      "id": 8,
-      "title": "Desenvolvedor Front-End",
-      "company": "CaioCosta.com",
-      "period": "Set 2011 - Jan 2012",
-      "desc": "Gestão integral de projetos WordPress para o mercado internacional. Foco em Front-end, Back-end (PHP), otimização de performance (WPO) e SEO técnico.",
-      "icon": "Rocket",
-      "color": "orange"
-    },
-    {
       "id": 9,
       "title": "Desenvolvedor Web",
       "company": "Web Sigma",
